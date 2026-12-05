@@ -1,0 +1,14 @@
+{
+  "name": "@fse/core",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fse/contracts": "workspace:*"
+  }
+}

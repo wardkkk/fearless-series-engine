@@ -1,0 +1,28 @@
+# ---- GRID data: NEVER commit (license section 3a, 3d) ----
+*.zst
+*.jsonl
+*.parquet
+*.duckdb
+*.duckdb.wal
+meta/
+stl-data/
+data/
+research/backtest/
+backtest.result.json
+
+# ---- tooling ----
+node_modules/
+.next/
+dist/
+coverage/
+__pycache__/
+.venv/
+.env
+.env.*
+.DS_Store
+
+# ---- JetBrains: keep .idea as evidence, drop machine-local files ----
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources.local.xml

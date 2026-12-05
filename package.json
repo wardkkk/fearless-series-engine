@@ -1,0 +1,15 @@
+{
+  "name": "fearless-series-engine",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "verify:repo": "node scripts/verify-repo.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
