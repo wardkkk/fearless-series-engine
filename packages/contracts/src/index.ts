@@ -116,6 +116,8 @@ export interface SolveContext {
   opponentDNA: OpponentDna;
   constraints: { mustSave?: string[]; mustPick?: string[] };
   lockedAt(game: number): ReadonlySet<string>; // from the real series, not guessed
+  value: ValueModel; // champion/role scoring used by the solver
+  startGame?: number; // 1-based first game still to be planned (default 1)
 }
 
 export interface Solver {

@@ -1,0 +1,1167 @@
+{
+ "meta": {
+  "provenance": "synthetic",
+  "builtAt": "2026-12-06T00:00:00",
+  "patches": [
+   "synthetic"
+  ],
+  "nGames": 0,
+  "nSeries": 0
+ },
+ "champions": [
+  {
+   "id": "Aatrox",
+   "name": "Aatrox",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 154,
+     "wr": 0.4618
+    }
+   }
+  },
+  {
+   "id": "Ornn",
+   "name": "Ornn",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 150,
+     "wr": 0.489
+    }
+   }
+  },
+  {
+   "id": "Gnar",
+   "name": "Gnar",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 80,
+     "wr": 0.5078
+    }
+   }
+  },
+  {
+   "id": "Jax",
+   "name": "Jax",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 105,
+     "wr": 0.5258
+    }
+   }
+  },
+  {
+   "id": "K'Sante",
+   "name": "K'Sante",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 31,
+     "wr": 0.54
+    }
+   }
+  },
+  {
+   "id": "Renekton",
+   "name": "Renekton",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 157,
+     "wr": 0.5535
+    }
+   }
+  },
+  {
+   "id": "Sion",
+   "name": "Sion",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 100,
+     "wr": 0.5287
+    }
+   }
+  },
+  {
+   "id": "Gwen",
+   "name": "Gwen",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 107,
+     "wr": 0.5171
+    }
+   }
+  },
+  {
+   "id": "Camille",
+   "name": "Camille",
+   "roles": [
+    "TOP"
+   ],
+   "score": {
+    "TOP": {
+     "games": 141,
+     "wr": 0.5401
+    }
+   }
+  },
+  {
+   "id": "Lee Sin",
+   "name": "Lee Sin",
+   "roles": [
+    "JGL"
+   ],
+   "score": {
+    "JGL": {
+     "games": 154,
+     "wr": 0.4887
+    }
+   }
+  },
+  {
+   "id": "Vi",
+   "name": "Vi",
+   "roles": [
+    "JGL"
+   ],
+   "score": {
+    "JGL": {
+     "games": 105,
+     "wr": 0.4734
+    }
+   }
+  },
+  {
+   "id": "Sejuani",
+   "name": "Sejuani",
+   "roles": [
+    "JGL"
+   ],
+   "score": {
+    "JGL": {
+     "games": 186,
+     "wr": 0.5361
+    }
+   }
+  },
+  {
+   "id": "Xin Zhao",
+   "name": "Xin Zhao",
+   "roles": [
+    "JGL"
+   ],
+   "score": {
+    "JGL": {
+     "games": 177,
+     "wr": 0.5507
+    }
+   }
+  },
+  {
+   "id": "Viego",
+   "name": "Viego",
+   "roles": [
+    "JGL"
+   ],
+   "score": {
+    "JGL": {
+     "games": 100,
+     "wr": 0.5404
+    }
+   }
+  },
+  {
+   "id": "Nidalee",
+   "name": "Nidalee",
+   "roles": [
+    "JGL"
+   ],
+   "score": {
+    "JGL": {
+     "games": 86,
+     "wr": 0.4974
+    }
+   }
+  },
+  {
+   "id": "Elise",
+   "name": "Elise",
+   "roles": [
+    "JGL"
+   ],
+   "score": {
+    "JGL": {
+     "games": 115,
+     "wr": 0.4632
+    }
+   }
+  },
+  {
+   "id": "Rek'Sai",
+   "name": "Rek'Sai",
+   "roles": [
+    "JGL"
+   ],
+   "score": {
+    "JGL": {
+     "games": 69,
+     "wr": 0.4974
+    }
+   }
+  },
+  {
+   "id": "Azir",
+   "name": "Azir",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 66,
+     "wr": 0.5017
+    }
+   }
+  },
+  {
+   "id": "Ahri",
+   "name": "Ahri",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 86,
+     "wr": 0.4978
+    }
+   }
+  },
+  {
+   "id": "Viktor",
+   "name": "Viktor",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 181,
+     "wr": 0.494
+    }
+   }
+  },
+  {
+   "id": "Orianna",
+   "name": "Orianna",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 109,
+     "wr": 0.4776
+    }
+   }
+  },
+  {
+   "id": "Syndra",
+   "name": "Syndra",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 45,
+     "wr": 0.4985
+    }
+   }
+  },
+  {
+   "id": "Taliyah",
+   "name": "Taliyah",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 165,
+     "wr": 0.4728
+    }
+   }
+  },
+  {
+   "id": "Corki",
+   "name": "Corki",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 87,
+     "wr": 0.5351
+    }
+   }
+  },
+  {
+   "id": "Anivia",
+   "name": "Anivia",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 36,
+     "wr": 0.4886
+    }
+   }
+  },
+  {
+   "id": "Ryze",
+   "name": "Ryze",
+   "roles": [
+    "MID"
+   ],
+   "score": {
+    "MID": {
+     "games": 88,
+     "wr": 0.4905
+    }
+   }
+  },
+  {
+   "id": "Jinx",
+   "name": "Jinx",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 132,
+     "wr": 0.5533
+    }
+   }
+  },
+  {
+   "id": "Kai'Sa",
+   "name": "Kai'Sa",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 88,
+     "wr": 0.5446
+    }
+   }
+  },
+  {
+   "id": "Varus",
+   "name": "Varus",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 41,
+     "wr": 0.4617
+    }
+   }
+  },
+  {
+   "id": "Ashe",
+   "name": "Ashe",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 178,
+     "wr": 0.4673
+    }
+   }
+  },
+  {
+   "id": "Ezreal",
+   "name": "Ezreal",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 170,
+     "wr": 0.5432
+    }
+   }
+  },
+  {
+   "id": "Aphelios",
+   "name": "Aphelios",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 184,
+     "wr": 0.5217
+    }
+   }
+  },
+  {
+   "id": "Zeri",
+   "name": "Zeri",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 198,
+     "wr": 0.5121
+    }
+   }
+  },
+  {
+   "id": "Caitlyn",
+   "name": "Caitlyn",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 67,
+     "wr": 0.483
+    }
+   }
+  },
+  {
+   "id": "Jhin",
+   "name": "Jhin",
+   "roles": [
+    "BOT"
+   ],
+   "score": {
+    "BOT": {
+     "games": 115,
+     "wr": 0.543
+    }
+   }
+  },
+  {
+   "id": "Rell",
+   "name": "Rell",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 61,
+     "wr": 0.4658
+    }
+   }
+  },
+  {
+   "id": "Rakan",
+   "name": "Rakan",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 116,
+     "wr": 0.4748
+    }
+   }
+  },
+  {
+   "id": "Alistar",
+   "name": "Alistar",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 40,
+     "wr": 0.4733
+    }
+   }
+  },
+  {
+   "id": "Nautilus",
+   "name": "Nautilus",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 31,
+     "wr": 0.4677
+    }
+   }
+  },
+  {
+   "id": "Leona",
+   "name": "Leona",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 49,
+     "wr": 0.5553
+    }
+   }
+  },
+  {
+   "id": "Braum",
+   "name": "Braum",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 94,
+     "wr": 0.4865
+    }
+   }
+  },
+  {
+   "id": "Thresh",
+   "name": "Thresh",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 167,
+     "wr": 0.5196
+    }
+   }
+  },
+  {
+   "id": "Lulu",
+   "name": "Lulu",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 100,
+     "wr": 0.4763
+    }
+   }
+  },
+  {
+   "id": "Milio",
+   "name": "Milio",
+   "roles": [
+    "SUP"
+   ],
+   "score": {
+    "SUP": {
+     "games": 67,
+     "wr": 0.5477
+    }
+   }
+  }
+ ],
+ "players": [
+  {
+   "id": "alpha-top",
+   "name": "Nova",
+   "team": "alpha",
+   "role": "TOP",
+   "pool": [
+    {
+     "c": "Aatrox",
+     "role": "TOP",
+     "tier": "stage",
+     "games": 36,
+     "wins": 19,
+     "lastSeen": "2026-08-10"
+    },
+    {
+     "c": "Gnar",
+     "role": "TOP",
+     "tier": "stage",
+     "games": 28,
+     "wins": 12,
+     "lastSeen": "2026-08-16"
+    },
+    {
+     "c": "K'Sante",
+     "role": "TOP",
+     "tier": "training",
+     "games": 2,
+     "wins": 1,
+     "lastSeen": "2026-09-22"
+    },
+    {
+     "c": "Camille",
+     "role": "TOP",
+     "tier": "stage",
+     "games": 41,
+     "wins": 26,
+     "lastSeen": "2026-08-16"
+    },
+    {
+     "c": "Jax",
+     "role": "TOP",
+     "tier": "stage",
+     "games": 6,
+     "wins": 3,
+     "lastSeen": "2026-10-25"
+    },
+    {
+     "c": "Ornn",
+     "role": "TOP",
+     "tier": "main",
+     "games": 11,
+     "wins": 6,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Sion",
+     "role": "TOP",
+     "tier": "main",
+     "games": 29,
+     "wins": 19,
+     "lastSeen": "2025-04-12"
+    }
+   ]
+  },
+  {
+   "id": "alpha-jgl",
+   "name": "Rift",
+   "team": "alpha",
+   "role": "JGL",
+   "pool": [
+    {
+     "c": "Viego",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 20,
+     "wins": 13,
+     "lastSeen": "2026-09-04"
+    },
+    {
+     "c": "Rek'Sai",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 39,
+     "wins": 25,
+     "lastSeen": "2026-08-20"
+    },
+    {
+     "c": "Xin Zhao",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 30,
+     "wins": 13,
+     "lastSeen": "2026-08-24"
+    },
+    {
+     "c": "Vi",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 16,
+     "wins": 9,
+     "lastSeen": "2026-09-10"
+    },
+    {
+     "c": "Nidalee",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 38,
+     "wins": 22,
+     "lastSeen": "2026-08-21"
+    },
+    {
+     "c": "Lee Sin",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 40,
+     "wins": 20,
+     "lastSeen": "2026-09-10"
+    }
+   ]
+  },
+  {
+   "id": "alpha-mid",
+   "name": "Vesper",
+   "team": "alpha",
+   "role": "MID",
+   "pool": [
+    {
+     "c": "Azir",
+     "role": "MID",
+     "tier": "main",
+     "games": 32,
+     "wins": 17,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Anivia",
+     "role": "MID",
+     "tier": "stage",
+     "games": 13,
+     "wins": 6,
+     "lastSeen": "2026-08-05"
+    },
+    {
+     "c": "Orianna",
+     "role": "MID",
+     "tier": "stage",
+     "games": 38,
+     "wins": 17,
+     "lastSeen": "2026-10-04"
+    },
+    {
+     "c": "Ahri",
+     "role": "MID",
+     "tier": "training",
+     "games": 2,
+     "wins": 1,
+     "lastSeen": "2026-10-16"
+    },
+    {
+     "c": "Syndra",
+     "role": "MID",
+     "tier": "stage",
+     "games": 6,
+     "wins": 3,
+     "lastSeen": "2026-10-20"
+    },
+    {
+     "c": "Taliyah",
+     "role": "MID",
+     "tier": "stage",
+     "games": 23,
+     "wins": 13,
+     "lastSeen": "2026-10-20"
+    },
+    {
+     "c": "Ryze",
+     "role": "MID",
+     "tier": "main",
+     "games": 25,
+     "wins": 13,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Corki",
+     "role": "MID",
+     "tier": "stage",
+     "games": 43,
+     "wins": 23,
+     "lastSeen": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "alpha-bot",
+   "name": "Quill",
+   "team": "alpha",
+   "role": "BOT",
+   "pool": [
+    {
+     "c": "Ezreal",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 32,
+     "wins": 15,
+     "lastSeen": "2026-09-25"
+    },
+    {
+     "c": "Kai'Sa",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 3,
+     "wins": 2,
+     "lastSeen": "2026-10-10"
+    },
+    {
+     "c": "Ashe",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 18,
+     "wins": 10,
+     "lastSeen": "2026-09-08"
+    },
+    {
+     "c": "Zeri",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 19,
+     "wins": 8,
+     "lastSeen": "2026-08-08"
+    },
+    {
+     "c": "Varus",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 27,
+     "wins": 14,
+     "lastSeen": "2026-08-19"
+    },
+    {
+     "c": "Aphelios",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 9,
+     "wins": 5,
+     "lastSeen": "2026-09-01"
+    }
+   ]
+  },
+  {
+   "id": "alpha-sup",
+   "name": "Sol",
+   "team": "alpha",
+   "role": "SUP",
+   "pool": [
+    {
+     "c": "Braum",
+     "role": "SUP",
+     "tier": "stage",
+     "games": 37,
+     "wins": 24,
+     "lastSeen": "2026-09-26"
+    },
+    {
+     "c": "Alistar",
+     "role": "SUP",
+     "tier": "stage",
+     "games": 34,
+     "wins": 21,
+     "lastSeen": "2026-09-28"
+    },
+    {
+     "c": "Rell",
+     "role": "SUP",
+     "tier": "stage",
+     "games": 25,
+     "wins": 14,
+     "lastSeen": "2026-10-15"
+    },
+    {
+     "c": "Milio",
+     "role": "SUP",
+     "tier": "stage",
+     "games": 34,
+     "wins": 21,
+     "lastSeen": "2026-10-27"
+    }
+   ]
+  },
+  {
+   "id": "beta-top",
+   "name": "Ember",
+   "team": "beta",
+   "role": "TOP",
+   "pool": [
+    {
+     "c": "Aatrox",
+     "role": "TOP",
+     "tier": "stage",
+     "games": 32,
+     "wins": 16,
+     "lastSeen": "2026-08-22"
+    },
+    {
+     "c": "Gnar",
+     "role": "TOP",
+     "tier": "stage",
+     "games": 28,
+     "wins": 13,
+     "lastSeen": "2026-09-01"
+    },
+    {
+     "c": "Renekton",
+     "role": "TOP",
+     "tier": "main",
+     "games": 5,
+     "wins": 3,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Ornn",
+     "role": "TOP",
+     "tier": "stage",
+     "games": 17,
+     "wins": 10,
+     "lastSeen": "2026-10-05"
+    },
+    {
+     "c": "K'Sante",
+     "role": "TOP",
+     "tier": "stage",
+     "games": 27,
+     "wins": 14,
+     "lastSeen": "2026-09-13"
+    },
+    {
+     "c": "Sion",
+     "role": "TOP",
+     "tier": "training",
+     "games": 1,
+     "wins": 1,
+     "lastSeen": "2026-10-02"
+    }
+   ]
+  },
+  {
+   "id": "beta-jgl",
+   "name": "Tide",
+   "team": "beta",
+   "role": "JGL",
+   "pool": [
+    {
+     "c": "Viego",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 15,
+     "wins": 7,
+     "lastSeen": "2026-10-25"
+    },
+    {
+     "c": "Rek'Sai",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 27,
+     "wins": 17,
+     "lastSeen": "2026-08-14"
+    },
+    {
+     "c": "Vi",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 36,
+     "wins": 16,
+     "lastSeen": "2026-08-08"
+    },
+    {
+     "c": "Sejuani",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 45,
+     "wins": 19,
+     "lastSeen": "2026-10-28"
+    },
+    {
+     "c": "Elise",
+     "role": "JGL",
+     "tier": "training",
+     "games": 2,
+     "wins": 1,
+     "lastSeen": "2026-09-07"
+    },
+    {
+     "c": "Nidalee",
+     "role": "JGL",
+     "tier": "stage",
+     "games": 12,
+     "wins": 7,
+     "lastSeen": "2026-10-06"
+    }
+   ]
+  },
+  {
+   "id": "beta-mid",
+   "name": "Gale",
+   "team": "beta",
+   "role": "MID",
+   "pool": [
+    {
+     "c": "Azir",
+     "role": "MID",
+     "tier": "stage",
+     "games": 33,
+     "wins": 21,
+     "lastSeen": "2026-10-05"
+    },
+    {
+     "c": "Anivia",
+     "role": "MID",
+     "tier": "stage",
+     "games": 15,
+     "wins": 9,
+     "lastSeen": "2026-08-05"
+    },
+    {
+     "c": "Ryze",
+     "role": "MID",
+     "tier": "stage",
+     "games": 41,
+     "wins": 24,
+     "lastSeen": "2026-08-14"
+    },
+    {
+     "c": "Corki",
+     "role": "MID",
+     "tier": "stage",
+     "games": 19,
+     "wins": 11,
+     "lastSeen": "2026-08-06"
+    },
+    {
+     "c": "Syndra",
+     "role": "MID",
+     "tier": "main",
+     "games": 4,
+     "wins": 2,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Ahri",
+     "role": "MID",
+     "tier": "main",
+     "games": 39,
+     "wins": 19,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Taliyah",
+     "role": "MID",
+     "tier": "stage",
+     "games": 44,
+     "wins": 20,
+     "lastSeen": "2026-08-02"
+    }
+   ]
+  },
+  {
+   "id": "beta-bot",
+   "name": "Flint",
+   "team": "beta",
+   "role": "BOT",
+   "pool": [
+    {
+     "c": "Ezreal",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 10,
+     "wins": 5,
+     "lastSeen": "2026-10-10"
+    },
+    {
+     "c": "Kai'Sa",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 38,
+     "wins": 19,
+     "lastSeen": "2026-09-15"
+    },
+    {
+     "c": "Ashe",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 4,
+     "wins": 3,
+     "lastSeen": "2026-08-08"
+    },
+    {
+     "c": "Caitlyn",
+     "role": "BOT",
+     "tier": "main",
+     "games": 32,
+     "wins": 14,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Varus",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 11,
+     "wins": 6,
+     "lastSeen": "2026-09-07"
+    },
+    {
+     "c": "Zeri",
+     "role": "BOT",
+     "tier": "stage",
+     "games": 8,
+     "wins": 4,
+     "lastSeen": "2026-09-05"
+    }
+   ]
+  },
+  {
+   "id": "beta-sup",
+   "name": "Moss",
+   "team": "beta",
+   "role": "SUP",
+   "pool": [
+    {
+     "c": "Braum",
+     "role": "SUP",
+     "tier": "main",
+     "games": 28,
+     "wins": 13,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Alistar",
+     "role": "SUP",
+     "tier": "stage",
+     "games": 45,
+     "wins": 26,
+     "lastSeen": "2026-08-10"
+    },
+    {
+     "c": "Lulu",
+     "role": "SUP",
+     "tier": "stage",
+     "games": 37,
+     "wins": 20,
+     "lastSeen": "2026-10-20"
+    },
+    {
+     "c": "Rakan",
+     "role": "SUP",
+     "tier": "main",
+     "games": 29,
+     "wins": 17,
+     "lastSeen": "2025-04-12"
+    },
+    {
+     "c": "Thresh",
+     "role": "SUP",
+     "tier": "stage",
+     "games": 21,
+     "wins": 13,
+     "lastSeen": "2026-08-02"
+    }
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "id": "alpha",
+   "name": "Team Alpha",
+   "games": 30
+  },
+  {
+   "id": "beta",
+   "name": "Team Beta",
+   "games": 30
+  }
+ ]
+}
