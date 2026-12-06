@@ -1,6 +1,6 @@
 import './style.css';
 import type { Sample } from '@fse/core';
-import { loadLocal, loadSample, type Backtest } from './data';
+import { anonymizePlayers, loadLocal, loadSample, type Backtest } from './data';
 import { buildModel, defaultState, eligibleTeams, type AppState, type Format, type PlanKind } from './model';
 import { renderApp, type Meta } from './render';
 
@@ -92,6 +92,7 @@ if (new URLSearchParams(location.search).get('source') === 'local') {
       notice = 'Local data not found. Run research/etl/export.py first. Showing the synthetic sample.';
     } else {
       sample = res.sample;
+      if (new URLSearchParams(location.search).get('anon') === '1') sample = anonymizePlayers(sample);
       backtest = res.backtest;
       source = 'local';
       state = defaultState(sample);

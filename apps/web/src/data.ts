@@ -49,3 +49,8 @@ export async function loadLocal(): Promise<LocalData | null> {
     return null;
   }
 }
+
+/** Replace player names with a neutral label, for demos that must not show individuals. */
+export function anonymizePlayers(sample: Sample): Sample {
+  return { ...sample, players: sample.players.map((p) => ({ ...p, name: 'Player' })) };
+}

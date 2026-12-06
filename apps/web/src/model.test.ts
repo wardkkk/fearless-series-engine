@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadSample } from './data';
+import { anonymizePlayers, loadSample } from './data';
 import { buildModel, defaultState, eligibleTeams } from './model';
 import type { Backtest } from './data';
 import { esc, renderApp, renderCliffTable, renderEvidence } from './render';
@@ -106,5 +106,15 @@ describe('series in progress', () => {
     expect(renderApp(buildModel(sample, s), s, meta)).not.toContain('Series so far');
     const s2 = { ...s, played: 2 };
     expect(renderApp(buildModel(sample, s2), s2, meta)).toContain('Series so far');
+  });
+});
+
+describe('anonymize', () => {
+  it('hides player names but keeps ids, roles and pools', () => {
+    const anon = anonymizePlayers(sample);
+    expect(anon.players.every((p) => p.name === 'Player')).toBe(true);
+    expect(anon.players.map((p) => p.id)).toEqual(sample.players.map((p) => p.id));
+    const html = renderApp(buildModel(anon, defaultState(anon)), defaultState(anon), { source: 'sample', teams: eligibleTeams(anon) });
+    expect(html).not.toContain('Nova');
   });
 });

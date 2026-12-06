@@ -16,13 +16,23 @@ series. A coach choosing a pick in game 1 is also choosing what is left for game
 - **Pool cliff.** A player with no champion left is scored with a fixed penalty (`NO_PICK`), so
   running dry shows up as a cost instead of being hidden.
 
+## Series in progress
+Enter the games already played and the champions locked so far: the solver plans only the remaining
+games, and the Pool Cliff and burn ledger are recomputed from that state.
+
+## Evidence (local only)
+`research/etl/backtest.py` checks the premise that pool depth matters in later games, using only
+earlier series for pools and earlier games of the same series for locks. It reports a strength-matched
+subset and a better-record baseline next to the main number. It tests the premise, not the solver's
+plans, and shows association, not cause.
+
 ## Known simplifications (v0)
 - Bans are not modeled; real pick order and side/first-selection are not modeled
   (we always choose first, the opponent takes the best of what is left).
 - Opponent habits (DNA) are not yet used inside the solver.
 - Player and champion scores both use the same wins, so they partly double count.
-- Roles are inferred (champion->possible roles, then player history); about 6% of team-games
-  could not be assigned and are excluded.
+- Roles are inferred (champion->possible roles, then player history); a small share of team-games
+  could not be assigned and are excluded from pool statistics.
 - "Stage-ready" thresholds (>= 3 games, seen within 120 days) are arbitrary and editable.
 - Tempo and Sacrifice plans are still similar on small pools.
 
