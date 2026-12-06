@@ -23,4 +23,4 @@ function localArtifacts(): Plugin {
   };
 }
 
-export default defineConfig({ plugins: [localArtifacts()] });
+export default defineConfig({ base: './', plugins: [localArtifacts()] });
