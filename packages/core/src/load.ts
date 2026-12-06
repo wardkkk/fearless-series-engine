@@ -27,6 +27,7 @@ export interface JsonTeam {
   id: string;
   name: string | null;
   games?: number;
+  dna?: { banRotation?: { c: string; rate: number }[]; poolHHI?: number | null };
 }
 export interface Sample {
   meta: Record<string, unknown>;

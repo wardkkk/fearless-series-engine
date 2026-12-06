@@ -15,6 +15,8 @@ const forbidden = [
   /(^|\/)meta\//i,
   /(^|\/)stl-data\//i,
   /(^|\/)research\/backtest\//i,
+  /(^|\/)public\/local\//i,
+  /(^|\/)data\/artifacts\//i,
   /backtest\.result\.json$/i,
 ];
 

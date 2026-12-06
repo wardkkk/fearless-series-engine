@@ -74,7 +74,15 @@ const sample = {
   meta: { provenance: 'synthetic', builtAt: '2026-12-06T00:00:00', patches: ['synthetic'], nGames: 0, nSeries: 0 },
   champions,
   players,
-  teams: TEAMS.map((t) => ({ id: t.id, name: t.name, games: 30 })),
+  teams: TEAMS.map((t) => ({
+    id: t.id,
+    name: t.name,
+    games: 30,
+    dna: {
+      banRotation: shuffle(champions.map((c) => c.id)).slice(0, 6).map((c) => ({ c, rate: Math.round((0.15 + rnd() * 0.35) * 1000) / 1000 })).sort((a, b) => b.rate - a.rate),
+      poolHHI: Math.round((0.12 + rnd() * 0.1) * 10000) / 10000,
+    },
+  })),
 };
 writeFileSync(new URL('./sample.json', import.meta.url), JSON.stringify(sample, null, 1) + '\n');
 console.log('wrote fixtures/sample.json:', champions.length, 'champions,', players.length, 'players');

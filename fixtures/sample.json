@@ -1156,12 +1156,70 @@
   {
    "id": "alpha",
    "name": "Team Alpha",
-   "games": 30
+   "games": 30,
+   "dna": {
+    "banRotation": [
+     {
+      "c": "Jinx",
+      "rate": 0.495
+     },
+     {
+      "c": "Corki",
+      "rate": 0.404
+     },
+     {
+      "c": "Nautilus",
+      "rate": 0.357
+     },
+     {
+      "c": "Gwen",
+      "rate": 0.284
+     },
+     {
+      "c": "Aphelios",
+      "rate": 0.28
+     },
+     {
+      "c": "Lee Sin",
+      "rate": 0.23
+     }
+    ],
+    "poolHHI": 0.1447
+   }
   },
   {
    "id": "beta",
    "name": "Team Beta",
-   "games": 30
+   "games": 30,
+   "dna": {
+    "banRotation": [
+     {
+      "c": "Leona",
+      "rate": 0.482
+     },
+     {
+      "c": "Sion",
+      "rate": 0.469
+     },
+     {
+      "c": "Alistar",
+      "rate": 0.38
+     },
+     {
+      "c": "Azir",
+      "rate": 0.213
+     },
+     {
+      "c": "Thresh",
+      "rate": 0.207
+     },
+     {
+      "c": "Jinx",
+      "rate": 0.176
+     }
+    ],
+    "poolHHI": 0.1439
+   }
   }
  ]
 }
