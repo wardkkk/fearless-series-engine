@@ -20,6 +20,8 @@ export interface AppState {
   kind: PlanKind;
   mustPick: string[];
   mustSave: string[];
+  played: number; // games already played in the series (0 = not started)
+  locked: string[]; // champions picked so far by either team
 }
 
 export interface LedgerRow {
@@ -38,6 +40,7 @@ export interface Model {
   oppCliff: CliffPoint[];
   ledger: LedgerRow[];
   oppTeam: JsonTeam | undefined;
+  startGame: number;
 }
 
 export function eligibleTeams(sample: Sample): { id: string; name: string }[] {
@@ -55,12 +58,17 @@ export function defaultState(sample: Sample): AppState {
     kind: 'safe',
     mustPick: [],
     mustSave: [],
+    played: 0,
+    locked: [],
   };
 }
 
 export function buildModel(sample: Sample, s: AppState): Model {
   const ourPools = teamPools(sample, s.ourTeam);
   const oppPools = teamPools(sample, s.oppTeam);
+  const last = s.format === 'BO3' ? 3 : 5;
+  const start = Math.min(Math.max(0, s.played), last - 1) + 1;
+  const lockedSet = new Set(s.locked);
   const cfg = { format: s.format, firstSelection: 'side' as const, firstSelectionTeamId: s.ourTeam, patch: 'n/a' };
   const ctx: SolveContext = {
     ourPools,
@@ -69,9 +77,9 @@ export function buildModel(sample: Sample, s: AppState): Model {
     weights: { worstCase: 1, earlyGame: 0.5, denyOpponent: 1, poolRisk: 1 },
     opponentDNA: { firstPickRate: {}, blindRate: {}, flexRate: 0, banRotation: [], poolHHI: 0 },
     constraints: { mustPick: s.mustPick, mustSave: s.mustSave },
-    lockedAt: () => new Set<string>(),
+    lockedAt: () => lockedSet,
     value: makeValueModel(scoreTableFromChampions(sample.champions)),
-    startGame: 1,
+    startGame: start,
   };
 
   const plain: SolveContext = { ...ctx, constraints: {} };
@@ -81,19 +89,20 @@ export function buildModel(sample: Sample, s: AppState): Model {
         championId: e.championId,
         playerName: p.name,
         role: p.role,
-        cost: burnCost(e.championId, 1, plain),
+        cost: burnCost(e.championId, start, plain),
       })),
     )
-    .filter((r) => Number.isFinite(r.cost));
+    .filter((r) => Number.isFinite(r.cost) && !lockedSet.has(r.championId));
 
   return {
     ctx,
     plans: solve(ctx),
     ourPools,
     oppPools,
-    ourCliff: cliff(ourPools, cfg),
-    oppCliff: cliff(oppPools, cfg),
+    ourCliff: cliff(ourPools, cfg, start, lockedSet),
+    oppCliff: cliff(oppPools, cfg, start, lockedSet),
     ledger,
     oppTeam: sample.teams.find((t) => t.id === s.oppTeam),
+    startGame: start,
   };
 }

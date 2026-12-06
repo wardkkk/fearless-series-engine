@@ -13,7 +13,7 @@ let backtest: Backtest | null = null;
 
 function paint(): void {
   const teams = eligibleTeams(sample);
-  root.innerHTML = renderApp(buildModel(sample, state), state, { source, teams, notice, backtest });
+  root.innerHTML = renderApp(buildModel(sample, state), state, { source, teams, notice, backtest, champions: sample.champions.map((c) => c.id).sort() });
 }
 
 function ourChampions(): string[] {
@@ -26,11 +26,18 @@ root.addEventListener('change', (e) => {
   const field = el.dataset.field;
   if (!field) return;
   notice = '';
-  if (field === 'format') state = { ...state, format: el.value as Format };
+  if (field === 'format') {
+    const format = el.value as Format;
+    state = { ...state, format, played: Math.min(state.played, (format === 'BO3' ? 3 : 5) - 1) };
+  }
+  if (field === 'played') {
+    const played = Number(el.value);
+    state = { ...state, played, locked: played === 0 ? [] : state.locked };
+  }
   if (field === 'oppTeam') state = { ...state, oppTeam: el.value };
   if (field === 'ourTeam') {
     const other = eligibleTeams(sample).find((t) => t.id !== el.value)?.id ?? el.value;
-    state = { ...state, ourTeam: el.value, oppTeam: state.oppTeam === el.value ? other : state.oppTeam, mustPick: [], mustSave: [] };
+    state = { ...state, ourTeam: el.value, oppTeam: state.oppTeam === el.value ? other : state.oppTeam, mustPick: [], mustSave: [], played: 0, locked: [] };
   }
   paint();
 });
@@ -45,6 +52,21 @@ root.addEventListener('click', (e) => {
   } else if (action === 'remove') {
     const key = el.dataset.list as 'mustPick' | 'mustSave';
     state = { ...state, [key]: state[key].filter((c) => c !== el.dataset.champ) };
+  } else if (action === 'unlock') {
+    state = { ...state, locked: state.locked.filter((c) => c !== el.dataset.champ) };
+  } else if (action === 'lock') {
+    const input = document.getElementById('in-locked') as HTMLInputElement | null;
+    const known = new Map(sample.champions.map((c) => [c.id.toLowerCase(), c.id]));
+    const typed = (input?.value ?? '').split(',').map((t) => t.trim()).filter(Boolean);
+    const good = typed.map((t) => known.get(t.toLowerCase())).filter((c): c is string => Boolean(c));
+    const bad = typed.filter((t) => !known.has(t.toLowerCase()));
+    state = {
+      ...state,
+      locked: [...new Set([...state.locked, ...good])],
+      mustPick: state.mustPick.filter((c) => !good.includes(c)),
+      mustSave: state.mustSave.filter((c) => !good.includes(c)),
+    };
+    notice = bad.length ? `Unknown champion: ${bad.join(', ')}` : '';
   } else if (action === 'add') {
     const key = el.dataset.list as 'mustPick' | 'mustSave';
     const input = document.getElementById(`in-${key}`) as HTMLInputElement | null;

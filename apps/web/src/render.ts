@@ -20,6 +20,7 @@ export interface Meta {
   teams: { id: string; name: string }[];
   notice?: string;
   backtest?: Backtest | null;
+  champions?: string[];
 }
 
 const KIND_INFO: Record<PlanKind, { label: string; blurb: string }> = {
@@ -57,6 +58,7 @@ function renderHeader(state: AppState, meta: Meta): string {
       { id: 'BO3', name: 'Best of 3' },
       { id: 'BO5', name: 'Best of 5' },
     ])}</label>
+    <label>Games already played ${select('played', String(state.played), Array.from({ length: (state.format === 'BO3' ? 3 : 5) }, (_, k) => ({ id: String(k), name: k === 0 ? '0 (series not started)' : String(k) })))}</label>
   </section>`;
 }
 
@@ -126,7 +128,7 @@ function renderGameTable(plan: SeriesPlan, pools: PlayerPool[]): string {
     <tr><th scope="row">Hold for later</th>${hold}</tr></tbody></table></div>`;
 }
 
-function renderConstraints(state: AppState, pools: PlayerPool[]): string {
+function renderConstraints(state: AppState, pools: PlayerPool[], start: number): string {
   const names = [...new Set(pools.flatMap((p) => p.entries.map((e) => e.championId)))].sort();
   const options = names.map((n) => `<option value="${esc(n)}"></option>`).join('');
   const list = (key: 'mustPick' | 'mustSave', label: string): string => {
@@ -138,7 +140,7 @@ function renderConstraints(state: AppState, pools: PlayerPool[]): string {
       <button data-action="add" data-list="${key}">Add</button></div><div class="chips">${chips}</div></div>`;
   };
   return `<div class="constraints"><datalist id="champs">${options}</datalist>
-    ${list('mustPick', 'Must pick in game 1')}${list('mustSave', 'Save (do not pick in game 1)')}</div>`;
+    ${list('mustPick', `Must pick in game ${start}`)}${list('mustSave', `Save (do not pick in game ${start})`)}</div>`;
 }
 
 function renderPlans(m: Model, state: AppState): string {
@@ -167,7 +169,7 @@ function renderPlans(m: Model, state: AppState): string {
     <ul class="reasons">${reasons}</ul>
     <p class="hint small">Points add up each player's shrunk win-rate edge, and every empty pool slot counts as -20. Large totals mostly show who runs out of champions first. Use them to compare plans, not as a win probability. Bans and pick order are not modeled yet.</p>
     <h3>Constraints</h3>
-    ${renderConstraints(state, m.ourPools)}
+    ${renderConstraints(state, m.ourPools, m.startGame)}
   </section>`;
 }
 
@@ -178,17 +180,17 @@ function ledgerList(title: string, hint: string, rows: LedgerRow[]): string {
   return `<div><h3>${title}</h3><p class="hint small">${hint}</p><ul class="ledger">${items}</ul></div>`;
 }
 
-function renderLedger(ledger: LedgerRow[]): string {
+function renderLedger(ledger: LedgerRow[], start: number): string {
   const sorted = [...ledger].sort((a, b) => a.cost - b.cost);
   const hold = sorted.slice(0, 5);
   const burn = sorted.filter((r) => r.cost > 0).slice(-5).reverse();
   return `
   <section class="card">
     <h2>Burn ledger</h2>
-    <p class="hint">What spending a champion in game 1 does to the rest of the series, compared with holding it back that game.</p>
+    <p class="hint">What spending a champion in game ${start} does to the rest of the series, compared with holding it back that game.</p>
     <div class="two">
-      ${ledgerList('Costly to spend now', 'Playing these in game 1 hurts the rest of the series', hold)}
-      ${ledgerList('Fine to spend now', 'Spending in game 1 helps or is free', burn)}
+      ${ledgerList('Costly to spend now', `Playing these in game ${start} hurts the rest of the series`, hold)}
+      ${ledgerList('Fine to spend now', `Spending in game ${start} helps or is free`, burn)}
     </div>
   </section>`;
 }
@@ -241,6 +243,20 @@ export function renderEvidence(bt: Backtest | null | undefined, source: Meta['so
     <p class="hint small">This checks the premise behind the Pool Cliff, not the solver's plans. It shows association, not cause, and several slices were examined without correction.</p></section>`;
 }
 
+
+function renderLocked(m: Model, state: AppState, all: string[]): string {
+  if (state.played === 0) return '';
+  const options = all.map((n) => `<option value="${esc(n)}"></option>`).join('');
+  const chips = state.locked
+    .map((c) => `<span class="chip tag">${esc(c)} <button data-action="unlock" data-champ="${esc(c)}" aria-label="Unlock ${esc(c)}">×</button></span>`)
+    .join(' ');
+  return `<section class="card"><h2>Series so far</h2>
+    <p class="hint">${state.played} game${state.played === 1 ? '' : 's'} played. Enter every champion either team has picked so far (separate with commas). They are locked for the rest of the series, and the plans below cover games ${m.startGame} onward.</p>
+    <datalist id="champs-all">${options}</datalist>
+    <div class="row"><input id="in-locked" list="champs-all" placeholder="e.g. Azir, Jinx, Rell" autocomplete="off" /><button data-action="lock">Lock</button></div>
+    <div class="chips">${chips}</div></section>`;
+}
+
 function renderOpponent(m: Model): string {
   const narrow = [...m.oppPools]
     .map((p) => ({ p, n: p.entries.filter((e) => e.tier === 'stage').length }))
@@ -262,6 +278,6 @@ export function renderApp(m: Model, state: AppState, meta: Meta): string {
       ? 'Built from locally loaded GRID data for demonstration. Not for redistribution.'
       : 'All numbers shown are synthetic.';
   return `${renderHeader(state, meta)}
-  <main>${renderCliff(m)}${renderPlans(m, state)}${renderLedger(m.ledger)}${renderEvidence(meta.backtest, meta.source)}${renderOpponent(m)}</main>
+  <main>${renderLocked(m, state, meta.champions ?? [])}${renderCliff(m)}${renderPlans(m, state)}${renderLedger(m.ledger, m.startGame)}${renderEvidence(meta.backtest, meta.source)}${renderOpponent(m)}</main>
   <footer>${foot} Not endorsed by Riot Games. League of Legends is a trademark of Riot Games, Inc.</footer>`;
 }

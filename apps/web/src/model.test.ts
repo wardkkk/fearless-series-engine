@@ -75,3 +75,36 @@ describe('evidence strip', () => {
     expect(renderEvidence(clearly, 'local')).toContain('clearly better than pool depth');
   });
 });
+
+describe('series in progress', () => {
+  it('plans only the remaining games and never picks a locked champion', () => {
+    const s = defaultState(sample);
+    const base = buildModel(sample, s);
+    const locked = base.ourPools.flatMap((p) => p.entries.slice(0, 1).map((e) => e.championId));
+    const m = buildModel(sample, { ...s, played: 2, locked });
+    expect(m.startGame).toBe(3);
+    expect(m.plans[0]!.games.map((g) => g.game)).toEqual([3, 4, 5]);
+    const picked = m.plans.flatMap((p) => p.games.flatMap((g) => g.targets.map((t) => t.championId)));
+    for (const c of locked) expect(picked).not.toContain(c);
+    expect(m.ourCliff.every((p) => p.game >= 3)).toBe(true);
+  });
+
+  it('lowers stage-ready counts when champions are locked', () => {
+    const s = defaultState(sample);
+    const before = buildModel(sample, { ...s, played: 1 });
+    const top = before.ourPools[0]!.entries.find((e) => e.tier === 'stage')!.championId;
+    const after = buildModel(sample, { ...s, played: 1, locked: [top] });
+    const id = before.ourPools[0]!.playerId;
+    const a = before.ourCliff.find((p) => p.playerId === id && p.game === 2)!.stageReady;
+    const b = after.ourCliff.find((p) => p.playerId === id && p.game === 2)!.stageReady;
+    expect(b).toBe(Math.max(0, a - 1));
+  });
+
+  it('shows the Series so far panel only once games have been played', () => {
+    const s = defaultState(sample);
+    const meta = { source: 'sample' as const, teams: eligibleTeams(sample), champions: ['Azir'] };
+    expect(renderApp(buildModel(sample, s), s, meta)).not.toContain('Series so far');
+    const s2 = { ...s, played: 2 };
+    expect(renderApp(buildModel(sample, s2), s2, meta)).toContain('Series so far');
+  });
+});
