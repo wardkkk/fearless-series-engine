@@ -1,6 +1,6 @@
 import './style.css';
 import type { Sample } from '@fse/core';
-import { loadLocal, loadSample } from './data';
+import { loadLocal, loadSample, type Backtest } from './data';
 import { buildModel, defaultState, eligibleTeams, type AppState, type Format, type PlanKind } from './model';
 import { renderApp, type Meta } from './render';
 
@@ -9,10 +9,11 @@ let sample: Sample = loadSample();
 let source: Meta['source'] = 'sample';
 let state: AppState = defaultState(sample);
 let notice = '';
+let backtest: Backtest | null = null;
 
 function paint(): void {
   const teams = eligibleTeams(sample);
-  root.innerHTML = renderApp(buildModel(sample, state), state, { source, teams, notice });
+  root.innerHTML = renderApp(buildModel(sample, state), state, { source, teams, notice, backtest });
 }
 
 function ourChampions(): string[] {
@@ -64,11 +65,12 @@ paint();
 
 // Optional: ?source=local loads exported GRID artifacts served by the dev server (never part of a build).
 if (new URLSearchParams(location.search).get('source') === 'local') {
-  void loadLocal().then((s) => {
-    if (!s) {
+  void loadLocal().then((res) => {
+    if (!res) {
       notice = 'Local data not found. Run research/etl/export.py first. Showing the synthetic sample.';
     } else {
-      sample = s;
+      sample = res.sample;
+      backtest = res.backtest;
       source = 'local';
       state = defaultState(sample);
     }

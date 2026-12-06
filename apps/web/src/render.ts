@@ -1,5 +1,6 @@
 import type { CliffPoint, PlayerPool, SeriesPlan } from '@fse/contracts';
 import { NO_PICK } from '@fse/core';
+import type { Backtest, Rate } from './data';
 import type { AppState, LedgerRow, Model, PlanKind } from './model';
 
 export function esc(s: string): string {
@@ -18,6 +19,7 @@ export interface Meta {
   source: 'sample' | 'local';
   teams: { id: string; name: string }[];
   notice?: string;
+  backtest?: Backtest | null;
 }
 
 const KIND_INFO: Record<PlanKind, { label: string; blurb: string }> = {
@@ -163,7 +165,7 @@ function renderPlans(m: Model, state: AppState): string {
     ${renderGameTable(plan, m.ourPools)}
     <h3>Why these picks</h3>
     <ul class="reasons">${reasons}</ul>
-    <p class="hint small">Points add up each player's shrunk win-rate edge. They are a ranking tool, not a win probability. Bans and pick order are not modeled yet.</p>
+    <p class="hint small">Points add up each player's shrunk win-rate edge, and every empty pool slot counts as -20. Large totals mostly show who runs out of champions first. Use them to compare plans, not as a win probability. Bans and pick order are not modeled yet.</p>
     <h3>Constraints</h3>
     ${renderConstraints(state, m.ourPools)}
   </section>`;
@@ -185,10 +187,58 @@ function renderLedger(ledger: LedgerRow[]): string {
     <h2>Burn ledger</h2>
     <p class="hint">What spending a champion in game 1 does to the rest of the series, compared with holding it back that game.</p>
     <div class="two">
-      ${ledgerList('Hold back', 'Costly to burn now', hold)}
-      ${ledgerList('Safe to burn', 'Spending now helps or is free', burn.length ? burn : [])}
+      ${ledgerList('Costly to spend now', 'Playing these in game 1 hurts the rest of the series', hold)}
+      ${ledgerList('Fine to spend now', 'Spending in game 1 helps or is free', burn)}
     </div>
   </section>`;
+}
+
+
+const pct = (x: number, d = 1): string => (x * 100).toFixed(d);
+const AXIS_MIN = 0.4;
+const AXIS_SPAN = 0.4;
+const at = (v: number): number => Math.max(0, Math.min(100, ((v - AXIS_MIN) / AXIS_SPAN) * 100));
+
+function rateRow(label: string, r: Rate | null): string {
+  if (!r) return '';
+  return `<div class="erow"><div class="elabel">${esc(label)}</div>
+    <div class="ci"><div class="track"><span class="mid"></span><span class="range" style="left:${at(r.lo).toFixed(1)}%;width:${(at(r.hi) - at(r.lo)).toFixed(1)}%"></span><span class="dot" style="left:${at(r.rate).toFixed(1)}%"></span></div></div>
+    <div class="enum"><b>${pct(r.rate)}%</b> <span class="muted">(${pct(r.lo, 0)}-${pct(r.hi, 0)}%), n = ${r.n}</span></div></div>`;
+}
+
+export function renderEvidence(bt: Backtest | null | undefined, source: Meta['source']): string {
+  if (source !== 'local' || !bt || !bt.deeperPoolWins) {
+    return `<section class="card"><h2>Evidence</h2>
+      <p class="hint">Does pool depth matter in later games of a series? <code>research/etl/backtest.py</code> tests this on real series using only earlier data. Its numbers come from licensed data, so they are computed locally and shown in the demo video, not in this public page.</p></section>`;
+  }
+  const d = bt.deeperPoolWins;
+  const base = bt.betterRecordBaseline;
+  const m = bt.strengthMatched;
+  const notes: string[] = [];
+  if (m) {
+    notes.push(
+      m.lo > 0.5
+        ? 'The edge holds between teams of similar strength (interval above 50%).'
+        : 'Between teams of similar strength the edge is not clearly above chance.',
+    );
+  }
+  if (base) {
+    const overlap = base.lo <= d.hi && d.lo <= base.hi;
+    notes.push(
+      overlap
+        ? "A team's past record alone predicts about as well as pool depth (the intervals overlap)."
+        : base.rate > d.rate
+          ? "A team's past record alone predicts clearly better than pool depth."
+          : "Pool depth predicts clearly better than a team's past record alone.",
+    );
+  }
+  if (bt.games4to5) notes.push(`Games 4-5 on their own: ${pct(bt.games4to5.rate)}% (n = ${bt.games4to5.n}), a small sample.`);
+  return `<section class="card"><h2>Evidence</h2>
+    <p class="hint">Games 2 and later: how often did the team with the deeper pool at its narrowest role win? Pools use only earlier series; picks locked earlier in the same series are removed.</p>
+    <div class="erow axisrow"><div></div><div class="axis">${[0.4, 0.5, 0.6, 0.7, 0.8].map((v) => `<span style="left:${at(v)}%">${pct(v, 0)}%</span>`).join('')}</div><div></div></div>
+    ${rateRow('Deeper pool wins', d)}${rateRow('Similar-strength teams only', m)}${rateRow('Better record wins (baseline)', base)}
+    <ul class="reasons">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    <p class="hint small">This checks the premise behind the Pool Cliff, not the solver's plans. It shows association, not cause, and several slices were examined without correction.</p></section>`;
 }
 
 function renderOpponent(m: Model): string {
@@ -212,6 +262,6 @@ export function renderApp(m: Model, state: AppState, meta: Meta): string {
       ? 'Built from locally loaded GRID data for demonstration. Not for redistribution.'
       : 'All numbers shown are synthetic.';
   return `${renderHeader(state, meta)}
-  <main>${renderCliff(m)}${renderPlans(m, state)}${renderLedger(m.ledger)}${renderOpponent(m)}</main>
+  <main>${renderCliff(m)}${renderPlans(m, state)}${renderLedger(m.ledger)}${renderEvidence(meta.backtest, meta.source)}${renderOpponent(m)}</main>
   <footer>${foot} Not endorsed by Riot Games. League of Legends is a trademark of Riot Games, Inc.</footer>`;
 }

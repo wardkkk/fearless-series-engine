@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { loadSample } from './data';
 import { buildModel, defaultState, eligibleTeams } from './model';
-import { esc, renderApp, renderCliffTable } from './render';
+import type { Backtest } from './data';
+import { esc, renderApp, renderCliffTable, renderEvidence } from './render';
 
 const sample = loadSample();
 
@@ -44,5 +45,33 @@ describe('render', () => {
     for (const part of ['Pool Cliff', 'Series plans', 'Burn ledger', 'Opponent profile', 'Not endorsed by Riot Games']) {
       expect(html).toContain(part);
     }
+  });
+});
+
+describe('evidence strip', () => {
+  const rate = (r: number, n: number) => ({ k: Math.round(r * n), n, rate: r, lo: r - 0.05, hi: r + 0.05 });
+  const fake: Backtest = {
+    gamesConsidered: 100, gamesWithDepthGap: 90, medianDepthGap: 2,
+    deeperPoolWins: rate(0.6, 90), strengthMatched: rate(0.58, 40), betterRecordBaseline: rate(0.6, 90),
+    games2to3: rate(0.6, 80), games4to5: rate(0.6, 10),
+  };
+
+  it('shows no numbers in the public (synthetic) page', () => {
+    const html = renderEvidence(fake, 'sample');
+    expect(html).toContain('Evidence');
+    expect(html).not.toContain('n = 90');
+  });
+
+  it('shows rates, sample sizes and the premise warning with local data', () => {
+    const html = renderEvidence(fake, 'local');
+    expect(html).toContain('n = 90');
+    expect(html).toContain('60.0%');
+    expect(html).toContain('not the solver');
+  });
+
+  it('does not overstate when the intervals overlap, and says so when they do not', () => {
+    expect(renderEvidence(fake, 'local')).toContain('about as well');
+    const clearly = { ...fake, betterRecordBaseline: rate(0.8, 90) };
+    expect(renderEvidence(clearly, 'local')).toContain('clearly better than pool depth');
   });
 });
